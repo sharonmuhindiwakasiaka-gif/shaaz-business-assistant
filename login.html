@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Shaaz Business Assistant</title>
+</head>
+<body>
+    <div class="login-container">
+
+        <h1>Shaaz Business Assistant</h1>
+        <h2>Welcome Back</h2>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+
+        <p id="loginMessage"></p>
+
+    </div>
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let response = await fetch("http://127.0.0.1:5000/api/login", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
+    });
+
+    let result = await response.json();
+
+    document.getElementById("loginMessage").textContent = result.message;
+
+    if (response.ok) {
+        localStorage.setItem("user_id", result.user_id);
+        localStorage.setItem("user_name", result.full_name);
+        localStorage.setItem("user_email", result.email);
+        localStorage.setItem("business_id", result.business_id);
+
+       window.location.href = "/dashboard";
+    }
+
+});
+
+
+    </script>
+</body>
+</html>

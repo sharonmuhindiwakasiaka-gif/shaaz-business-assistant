@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shaaz Business Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Shaaz Business Assistant</h1>
+        <p>Your smart business management dashboard</p>
+    </header>
+
+
+    <main class="dashboard">
+
+
+        <!-- 1. WELCOME AND BUSINESS SETTINGS -->
+        <section class="welcome">
+
+            <h2>Welcome to Shaaz Business Assistant</h2>
+            <p>Manage your business smarter, every day.</p>
+
+            <div class="business-name-setting">
+
+                <label for="dashboardBusinessName">Business Name:</label>
+                <!--BUSINESS PROFILE-->
+
+                <div class="business-profile">
+                    <h3>My Business Profile</h3>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        <span id="dashboardBusinessPhone">Not set</span>
+                    </p>
+
+                    <p>
+                        <strong>Location</strong>
+                        <span id="dashboardBusinessLocation">Not set</span>
+                        
+                    </p>
+
+
+                </div>
+
+                <input
+                   type="text"
+                   id="dashboardBusinessName"
+                   placeholder="Enter your business name"
+          >
+
+                <button id="saveBusinessName">
+                    Save Business Name
+                </button>
+
+            </div>
+
+        </section>
+        
+        <button id="logoutButton">Logout</button>
+
+
+        <!-- 2. BUSINESS SUMMARY -->
+        <section class="summary-cards">
+
+            <div class="card">
+                <h3>Total Sales</h3>
+                <p id="totalSales">KSh 0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <p id="totalExpenses">KSh 0</p>
+            </div>
+
+            <div class="card">
+                <h3>Profit</h3>
+                <p id="profit">KSh 0</p>
+            </div>
+
+            <div class="card">
+                <h3>Products</h3>
+                <p id="productCount">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- 3. SALES MANAGEMENT -->
+        <section class="sales-section">
+
+            <h2>Record a Sale</h2>
+
+            <input
+                type="text"
+                id="saleName"
+                placeholder="Enter product name"
+            >
+
+            <input
+                type="number"
+                id="saleAmount"
+                placeholder="Enter sale amount"
+            >
+
+            <input
+                type="number"
+                id="saleQuantity"
+                placeholder="Quantity sold"
+                min="1"
+            >
+
+            <button id="addSale">Add Sale</button>
+
+            <h3>Sales History</h3>
+
+            <ul id="salesList"></ul>
+
+        </section>
+
+
+        <!-- 4. EXPENSE MANAGEMENT -->
+        <section class="expenses-section">
+
+            <h2>Record an Expense</h2>
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Expense description"
+            >
+
+            <input
+                type="number"
+                id="expenseAmount"
+                placeholder="Enter amount"
+            >
+
+            <button id="addExpense">Add Expense</button>
+
+            <h3>Expense History</h3>
+
+            <ul id="expensesList"></ul>
+
+        </section>
+
+
+        <!-- 5. INVENTORY MANAGEMENT -->
+        <section class="inventory-section">
+
+            <h2>Product Inventory</h2>
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Product name"
+            >
+
+            <input
+
+                type="number"
+                id="productPrice"
+                placeholder="Selling price (KSh)"
+                min="0"
+                step="0.01"
+            >
+
+            <input
+                type="number"
+                id="productQuantity"
+                placeholder="Quantity"
+            >
+
+            <button id="addProduct">Add Product</button>
+
+            <h3>Inventory List</h3>
+
+            <ul id="inventoryList"></ul>
+
+        </section>
+
+
+        <!-- 6. BUSINESS REPORTS -->
+        <section class="report-section">
+
+            <h2>Business Reports & Analytics</h2>
+
+
+            <!-- DAILY REPORT -->
+            <div class="report-card">
+
+                <h3>Daily Business Report</h3>
+
+                <p>
+                    Today's Sales:
+                    <span id="dailySales">KSh 0</span>
+                </p>
+
+                <p>
+                    Today's Profit:
+                    <span id="dailyProfit">KSh 0</span>
+                </p>
+
+                <p>
+                    Number of Sales:
+                    <span id="dailySalesCount">0</span>
+                </p>
+
+
+            </div>
+
+
+            <!-- SALES PERFORMANCE CHART -->
+
+            <div class="chart-section">
+
+                <h3>Sales Performance</h3>
+
+                <canvas id="salesChart"></canvas>
+
+            </div>
+
+
+            <!-- DATE RANGE REPORT -->
+            <div class="report-card date-report">
+
+                <h3>View Reports by Date Range</h3>
+
+                <label for="startDate">From:</label>
+
+                <input
+                    type="date"
+                    id="startDate"
+                >
+
+                <label for="endDate">To:</label>
+
+                <input
+                    type="date"
+                    id="endDate"
+                >
+
+                <button id="viewReport">
+                    View Report
+                </button>
+
+            </div>
+
+
+            <!-- DATE RANGE RESULTS -->
+             
+            <div class="date-report-results">
+
+                <h3>Selected Period Results</h3>
+
+                <p>
+                    Selected Period Sales:
+                    <span id="selectedDateSales">KSh 0</span>
+                </p>
+
+                <p>
+                    Selected Period Expenses:
+                    <span id="selectedDateExpenses">KSh 0</span>
+                </p>
+
+                <p>
+                    Selected Period Profit:
+                    <span id="selectedDateProfit">KSh 0</span>
+                </p>
+
+                <p>
+                    Number of Sales:
+                    <span id="selectedDateSalesCount">0</span>
+                </p>
+
+                <button id="downloadpdf">
+                    Download PDF Report
+                </button>
+
+            </div>
+
+
+            <!-- MONTHLY BUSINESS REPORT -->
+            <div class="monthly-report">
+
+                <h3>Monthly Business Report</h3>
+
+                <label for="monthlyReportDate">
+                    Select Month:
+                </label>
+
+                <input
+                    type="month"
+                    id="monthlyReportDate"
+                >
+
+                <button id="viewMonthlyReport">
+                    View Monthly Report
+                </button>
+
+                <div class="monthly-report-results">
+
+                    <p>
+                        Monthly Sales:
+                        <span id="monthlySales">KSh 0</span>
+                    </p>
+
+                    
+                    <p>
+                        Monthly Expenses:
+                        <span id="monthlyExpenses">KSh 0</span>
+                    </p>
+
+                    <p>
+                        Monthly Profit:
+                        <span id="monthlyProfit">KSh 0</span>
+                    </p>
+
+                    <p>
+                        Number of Sales:
+                        <span id="monthlySalesCount">0</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONTHLY COMPARISON REPORT -->
+             
+            <div class="comparison-report">
+
+                <h3>Compare Business Performance</h3>
+
+                <div>
+
+                    <label for="compareMonth1">
+                        First Month:
+                    </label>
+
+                    <input
+                        type="month"
+                        id="compareMonth1"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="compareMonth2">
+                        Second Month:
+                    </label>
+
+                    <input
+                        type="month"
+                        id="compareMonth2"
+                    >
+
+                </div>
+
+                <button id="compareMonths">
+                    Compare Months
+                </button>
+
+                <div class="comparison-results">
+
+                   <h4>Sales Comparison</h4>
+                   <p id="comparisonSales">
+                   Select two months to compare.
+                </p>
+
+               <h4>Expenses Comparison</h4>
+               <p id="comparisonExpenses"></p>
+
+               <h4>Profit Comparison</h4>
+               <p id="comparisonProfit"></p>
+
+               <div id="comparisonDetails"></div>
+                    <div class="chart-section">
+
+                        <h4>Monthly Performance Comparison</h4>
+
+                        <canvas id="comparisonChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+        <!-- BUSINESS SETTINGS -->
+
+<section class="settings-section">
+
+    <h2>Business Settings</h2>
+
+    <div class="settings-card">
+
+        <h3>Business Information</h3>
+
+        <label for="businessName">Business Name</label>
+        <input type="text" id="businessName"
+               placeholder="Enter your business name">
+
+        <label for="businessPhone">Phone Number</label>
+        <input type="tel" id="businessPhone"
+               placeholder="Enter your phone number">
+
+        <label for="businessLocation">Business Location</label>
+        <input type="text" id="businessLocation"
+               placeholder="Enter your business location">
+
+        <button id="saveBusinessSettings">
+            Save Business Details
+
+        </button>
+
+        <p id="settingMessage"></p>
+
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT LIBRARIES -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

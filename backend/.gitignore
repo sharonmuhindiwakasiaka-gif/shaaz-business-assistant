@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+
+# Local testing scripts
+backend/test_business_update.py
+backend/test_login.py
+backend/test_registration.py
+backend/test_dp.py
